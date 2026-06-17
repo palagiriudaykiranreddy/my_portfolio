@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palagiri Uday Kiran Reddy — Data Science Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#07070f;
+  --bg2:#0d0d1a;
+  --bg3:#111122;
+  --card:#13132200;
+  --card-solid:#131322;
+  --border:rgba(120,100,255,0.12);
+  --border2:rgba(120,100,255,0.25);
+  --accent:#7c6fff;
+  --accent2:#a78bfa;
+  --teal:#22d3ee;
+  --green:#4ade80;
+  --text:#eeeeff;
+  --muted:#7875a0;
+  --muted2:#4f4c6e;
+  --tag-bg:rgba(124,111,255,0.10);
+  --tag-text:#c4b5fd;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  background:rgba(7,7,15,0.80);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:64px;
+}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
+  color:var(--text);letter-spacing:-0.5px;
+}
+.nav-logo span{color:var(--accent2)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;letter-spacing:0.2px}
+.nav-links a:hover{color:var(--text)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:100px 6% 70px;
+  position:relative;overflow:hidden;
+}
+.hero-orb1{
+  position:absolute;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,111,255,0.13) 0%,transparent 70%);
+  top:-200px;right:-150px;pointer-events:none;
+}
+.hero-orb2{
+  position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,0.07) 0%,transparent 70%);
+  bottom:-100px;left:-100px;pointer-events:none;
+}
+.dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle, rgba(120,100,255,0.18) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 0%,transparent 80%);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;width:100%;max-width:1100px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);
+  padding:5px 14px;border-radius:100px;
+  font-size:12px;color:var(--green);font-weight:600;letter-spacing:0.5px;
+  margin-bottom:1.5rem;text-transform:uppercase;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.4rem,4.5vw,3.8rem);
+  font-weight:700;line-height:1.12;letter-spacing:-2px;
+  color:var(--text);margin-bottom:0.3rem;
+}
+h1 .line2{color:var(--accent2)}
+.hero-title-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;color:var(--teal);letter-spacing:1px;
+  margin-bottom:1.2rem;
+}
+.hero-title-sub span{color:var(--muted)}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:520px;margin-bottom:2rem;line-height:1.75}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#fff;
+  padding:12px 26px;border-radius:9px;
+  text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.2px;
+  transition:opacity 0.2s,transform 0.15s;
+}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--text);
+  border:1px solid var(--border2);
+  padding:12px 26px;border-radius:9px;
+  text-decoration:none;font-weight:500;font-size:14px;
+  transition:border-color 0.2s,transform 0.15s;
+}
+.btn-ghost:hover{border-color:var(--accent2);transform:translateY(-1px)}
+
+/* hero stats */
+.hero-stats{
+  display:flex;flex-direction:column;gap:16px;
+  background:rgba(19,19,34,0.7);border:1px solid var(--border);
+  border-radius:20px;padding:28px 24px;min-width:180px;
+  backdrop-filter:blur(8px);
+}
+.stat{text-align:center}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--accent2);line-height:1}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.stat-divider{height:1px;background:var(--border)}
+
+/* ── GENERIC SECTION ── */
+section{padding:90px 6%}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-0.8px;margin-bottom:3rem}
+h2 em{font-style:normal;color:var(--accent2)}
+
+/* ── ABOUT STRIP ── */
+.about-strip{
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:50px 6%;
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:0 auto;align-items:center}
+.about-text p{color:var(--muted);line-height:1.8;font-size:15px}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2rem}
+.chip{background:rgba(124,111,255,0.08);border:1px solid var(--border2);color:var(--tag-text);font-size:13px;padding:6px 14px;border-radius:100px}
+.cgpa-box{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:18px;padding:28px;text-align:center;
+}
+.cgpa-big{font-family:'Space Grotesk',sans-serif;font-size:4rem;font-weight:700;color:var(--accent2);line-height:1}
+.cgpa-label{font-size:13px;color:var(--muted);margin-top:6px}
+.cgpa-bar-wrap{margin-top:16px;background:rgba(255,255,255,0.05);border-radius:100px;height:6px;overflow:hidden}
+.cgpa-bar{height:100%;width:89%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:100px}
+
+/* ── SKILLS ── */
+.skills-section{background:var(--bg2)}
+.skills-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.skill-group{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:16px;padding:20px 22px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.skill-group:hover{border-color:var(--border2);transform:translateY(-2px)}
+.skill-group-title{
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.skill-group-title::before{content:'';display:block;width:3px;height:12px;background:var(--accent);border-radius:2px}
+.skill-pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{
+  background:var(--tag-bg);color:var(--tag-text);
+  font-size:13px;padding:4px 12px;border-radius:100px;
+  border:1px solid rgba(124,111,255,0.15);
+  font-family:'Inter',sans-serif;
+}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.project-card{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  transition:border-color 0.25s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.project-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,111,255,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+.project-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.project-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--muted2);letter-spacing:1px;margin-bottom:12px;
+}
+.project-icon{font-size:36px;margin-bottom:14px}
+.project-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:10px}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.project-bullets{list-style:none;margin-bottom:18px}
+.project-bullets li{font-size:13px;color:var(--muted);padding:4px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.project-bullets li::before{content:'›';color:var(--accent2);font-size:16px;line-height:1.3;flex-shrink:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--tag-bg);color:var(--tag-text);font-size:12px;font-weight:500;padding:3px 10px;border-radius:100px;border:1px solid rgba(124,111,255,0.15)}
+
+/* ── CERTS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cert-card{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:border-color 0.2s,transform 0.15s;
+}
+.cert-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.cert-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.cert-name{font-size:14px;font-weight:500;line-height:1.4;margin-bottom:4px}
+.cert-org{font-size:12px;color:var(--accent);font-weight:500}
+.cert-date{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── EDUCATION ── */
+.edu-list{display:flex;flex-direction:column;gap:16px}
+.edu-card{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:16px;padding:22px 26px;
+  display:grid;grid-template-columns:56px 1fr auto;gap:0 20px;align-items:center;
+  transition:border-color 0.2s;
+}
+.edu-card:hover{border-color:var(--border2)}
+.edu-dot{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(124,111,255,0.10);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.edu-school{font-weight:600;font-size:15px;line-height:1.3}
+.edu-degree{font-size:13px;color:var(--muted);margin-top:3px}
+.edu-score{
+  font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;
+  color:var(--accent2);text-align:right;white-space:nowrap;
+}
+.edu-year{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+
+/* ── ACHIEVEMENT ── */
+.achieve-card{
+  background:linear-gradient(135deg,rgba(124,111,255,0.10),rgba(34,211,238,0.06));
+  border:1px solid var(--border2);border-radius:18px;padding:28px 32px;
+  display:flex;align-items:center;gap:24px;max-width:700px;
+}
+.achieve-trophy{font-size:48px}
+.achieve-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:4px}
+.achieve-detail{font-size:14px;color:var(--muted)}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.contact-card{
+  background:var(--card-solid);border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px;
+  display:flex;align-items:center;gap:16px;
+  text-decoration:none;color:var(--text);
+  transition:border-color 0.2s,transform 0.15s;
+}
+.contact-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.contact-icon-wrap{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(124,111,255,0.10);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.contact-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.contact-value{font-size:13px;font-weight:500;word-break:break-all}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:2rem 6%;
+  border-top:1px solid var(--border);
+  font-size:13px;color:var(--muted2);
+}
+footer span{color:var(--accent2)}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .edu-card{grid-template-columns:52px 1fr;grid-template-rows:auto auto}
+  .edu-score{text-align:left;grid-column:2}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Uday Kiran<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="pulse"></span>&nbsp;Available for Opportunities</div>
+      <h1>Palagiri Uday<br /><span class="line2">Kiran Reddy</span></h1>
+      <p class="hero-title-sub"><span>// </span>Data Science &amp; AI · Computer Science Undergrad</p>
+      <p class="hero-desc">Computer Science undergraduate with 8.90 CGPA, building deep learning and NLP systems using Python, TensorFlow, and CNN/LSTM architectures. Passionate about making AI solve real-world problems.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects ↓</a>
+        <a href="mailto:palagiriudaykiranreddy2005@gmail.com" class="btn-ghost">Email Me</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8.90</div>
+        <div class="stat-label">CGPA / 10</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">AI Projects</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">🥈</div>
+        <div class="stat-label">Brain Byte Prize</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-eyebrow">Who I am</p>
+      <h2 style="margin-bottom:1rem">About <em>Me</em></h2>
+      <p>I'm a final-year Computer Science student at Vel Tech University, deeply passionate about Artificial Intelligence and Data Science. I enjoy building systems that translate complex data into meaningful, real-world impact — from sentiment analysis engines to gesture-recognition models bridging communication gaps.</p>
+      <div class="about-chips">
+        <span class="chip">Python</span>
+        <span class="chip">TensorFlow</span>
+        <span class="chip">Deep Learning</span>
+        <span class="chip">NLP</span>
+        <span class="chip">Data Science</span>
+        <span class="chip">Sign Language AI</span>
+      </div>
+    </div>
+    <div class="cgpa-box">
+      <div class="cgpa-big">8.90</div>
+      <div class="cgpa-label">CGPA out of 10.0 · B.Tech CSE</div>
+      <div class="cgpa-bar-wrap"><div class="cgpa-bar"></div></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">Vel Tech University · 2022 – 2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <p class="section-eyebrow">What I work with</p>
+  <h2>Technical <em>Skills</em></h2>
+  <div class="skills-layout">
+    <div class="skill-group">
+      <div class="skill-group-title">Programming Languages</div>
+      <div class="skill-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Java</span>
+        <span class="pill">C</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Science</div>
+      <div class="skill-pills">
+        <span class="pill">Data Cleaning</span>
+        <span class="pill">Preprocessing</span>
+        <span class="pill">Feature Engineering</span>
+        <span class="pill">EDA</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Machine Learning &amp; AI</div>
+      <div class="skill-pills">
+        <span class="pill">Supervised Learning</span>
+        <span class="pill">Classification</span>
+        <span class="pill">Deep Learning</span>
+        <span class="pill">CNN</span>
+        <span class="pill">LSTM</span>
+        <span class="pill">NLP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Libraries &amp; Frameworks</div>
+      <div class="skill-pills">
+        <span class="pill">TensorFlow</span>
+        <span class="pill">Scikit-learn</span>
+        <span class="pill">NumPy</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">Matplotlib</span>
+        <span class="pill">Flask</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases &amp; Concepts</div>
+      <div class="skill-pills">
+        <span class="pill">SQL</span>
+        <span class="pill">DBMS</span>
+        <span class="pill">Statistics</span>
+        <span class="pill">OOP</span>
+        <span class="pill">OS</span>
+        <span class="pill">Networks</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools</div>
+      <div class="skill-pills">
+        <span class="pill">Jupyter Notebook</span>
+        <span class="pill">VS Code</span>
+        <span class="pill">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">What I've built</p>
+  <h2>Featured <em>Projects</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01 / PROJECT</div>
+      <div class="project-icon">🎬</div>
+      <div class="project-title">Sentiment Analysis of Movie Review System</div>
+      <ul class="project-bullets">
+        <li>Built a CNN + NLP sentiment classifier on the IMDB 50K dataset to identify positive / negative reviews.</li>
+        <li>Applied full text-preprocessing pipeline: cleaning, tokenization, and feature extraction.</li>
+        <li>Achieved high prediction accuracy; evaluated with classification metrics.</li>
+        <li>Deployed as a Flask web app for real-time sentiment prediction.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">CNN</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Flask</span>
+        <span class="tag">IMDB Dataset</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02 / PROJECT</div>
+      <div class="project-icon">🤟</div>
+      <div class="project-title">Sign Language Detection System</div>
+      <ul class="project-bullets">
+        <li>Designed a real-time sign gesture-to-text translator using CNN and LSTM architectures.</li>
+        <li>Bridging communication gaps between deaf and hearing individuals through deep learning-powered gesture recognition.</li>
+        <li>Built end-to-end pipeline: gesture capture → feature extraction → sequence modeling → text output.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">CNN</span>
+        <span class="tag">LSTM</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Accessibility</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--bg2)">
+  <p class="section-eyebrow">Academic background</p>
+  <h2>Education <em>Timeline</em></h2>
+  <div class="edu-list">
+
+    <div class="edu-card">
+      <div class="edu-dot">🎓</div>
+      <div>
+        <div class="edu-school">Vel Tech Rangarajan Dr. Sagunthala R&amp;D Institute of Science &amp; Technology</div>
+        <div class="edu-degree">B.Tech in Computer Science · Chennai</div>
+      </div>
+      <div>
+        <div class="edu-score">8.90</div>
+        <div class="edu-year">2022 – 2026</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-dot">📖</div>
+      <div>
+        <div class="edu-school">Narayana Junior College</div>
+        <div class="edu-degree">Class 12 · State Board · Higher Secondary</div>
+      </div>
+      <div>
+        <div class="edu-score">94.8%</div>
+        <div class="edu-year">2020 – 2022</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-dot">🏫</div>
+      <div>
+        <div class="edu-school">Narayana English Medium High School</div>
+        <div class="edu-degree">Class 10 · State Board</div>
+      </div>
+      <div>
+        <div class="edu-score">95.3%</div>
+        <div class="edu-year">2019 – 2020</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENT -->
+<section>
+  <p class="section-eyebrow">Recognition</p>
+  <h2>Achievement<em>s</em></h2>
+  <div class="achieve-card">
+    <div class="achieve-trophy">🥈</div>
+    <div>
+      <div class="achieve-title">Second Prize — BRAIN BYTE Competition</div>
+      <div class="achieve-detail">Vel Tech University · March 2025 · Competed in a university-level tech challenge, securing second place for an innovative project presentation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="background:var(--bg2)" id="certs">
+  <p class="section-eyebrow">Learning &amp; credentials</p>
+  <h2>Certifications <em>&amp; Training</em></h2>
+  <div class="certs-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">AI &amp; Machine Learning using Python — Internship</div>
+        <div class="cert-org">NIELIT</div>
+        <div class="cert-date">June 2024</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div>
+        <div class="cert-name">Java Programming Fundamentals</div>
+        <div class="cert-org">Infosys</div>
+        <div class="cert-date">March 2024</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-name">Introduction to Python</div>
+        <div class="cert-org">Sololearn</div>
+        <div class="cert-date">July 2024</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">💼</div>
+      <div>
+        <div class="cert-name">Software Engineering Job Simulation</div>
+        <div class="cert-org">Goldman Sachs · Forage</div>
+        <div class="cert-date">March 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🪟</div>
+      <div>
+        <div class="cert-name">MS Office &amp; C Programming Language</div>
+        <div class="cert-org">MS Computer Education Institute</div>
+        <div class="cert-date">August 2022</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-eyebrow">Let's work together</p>
+  <h2>Get in <em>Touch</em></h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:palagiriudaykiranreddy2005@gmail.com">
+      <div class="contact-icon-wrap">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">palagiriudaykiranreddy2005@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="tel:+918074649400">
+      <div class="contact-icon-wrap">📱</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+91 8074649400</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/palagiri-udaykiran-reddy-756848354" target="_blank">
+      <div class="contact-icon-wrap">🔗</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">palagiri-udaykiran-reddy</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-icon-wrap">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Proddatur, Kadapa District, Andhra Pradesh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ♥ · <span>Palagiri Uday Kiran Reddy</span> · 2025</p>
+</footer>
+
+</body>
+</html>
